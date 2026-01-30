@@ -1,0 +1,17 @@
+[project]
+name = "my-ollama-project"
+version = "0.1.0"
+description = "Python IA project for scraping webpages and using Ollama"
+requires-python = ">=3.10"
+
+dependencies = [
+  "ollama",
+  "requests",
+  "bs4",
+  "python-dotenv",
+  "logging"
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
