@@ -8,7 +8,8 @@ import utils.MiscUtil as MiscUtil
 
 MEMORY_FILE = os.environ.get("MEMORY_FILE")
 MAX_MEMORY_LINES = int(os.environ.get("MEMORY_FILE_LINES", "1000"))
-
+RULES_FILE = os.environ.get("RULES_FILE")
+    
 def run():
     logger.info("Starting the AI chat application.")
     location = MiscUtil.geo() 
@@ -24,8 +25,11 @@ def run():
         # Get memory content
         memory = MiscUtil.get_memory_file_content(MEMORY_FILE, MAX_MEMORY_LINES)
         
+        # Get rules content
+        rules = MiscUtil.get_rules(RULES_FILE)
+         
         # Get AI response
-        ai_response = MiscUtil.ia_location_memory(user_input, location, memory)
+        ai_response = MiscUtil.ia_location_memory(user_input, location, memory, rules)
         
         # Clear console
         os.system('cls' if os.name == 'nt' else 'clear')
