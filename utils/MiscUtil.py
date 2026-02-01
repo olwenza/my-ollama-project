@@ -58,10 +58,11 @@ def ia_request(query, injection):
     
     return response 
 
-def ia_location_memory(query, location, memory):
+def ia_location_memory(query, location, memory, rules):
     injection = "Answer in less than 20 words."
     prompt = f"""
     You are an AI assistant.
+    Follow these rules: {rules}
     This is our conversation up until now: {memory}
     Location: {location['city']}, {location['country']} 
     User query: {query} {injection}             
@@ -133,3 +134,13 @@ def create_html_file(file_name: str, page_text) -> None:
         logger.info("HTML file '%s' created successfully.", file_name)
     except IOError:
         logger.exception("Error creating HTML file '%s'.", file_name)
+        
+def get_rules(rules_file):
+    if not rules_file or not os.path.exists(rules_file):
+        logger.warning("Rules file not found: %s", rules_file)
+        return ""
+    
+    with open(rules_file, 'r') as f:
+        rules = f.read()
+    
+    return rules
